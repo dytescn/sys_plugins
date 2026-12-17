@@ -1,10 +1,11 @@
 # sys_plugins
 
-Piksel 系统能力库（`sys`）的 MCP 插件包集合。当前仓库只包含 `manager_bashkit`：
+Piksel 系统能力库（`sys`）的 MCP 插件包集合。当前仓库包含 `manager_bashkit` 与 `device_ops`：
 
 | 目录 | 对应能力库 | 端点 | 工具数 |
 | --- | --- | --- | --- |
 | `manager_bashkit/` | `bashkit`（自带 DLL） | `/bashkit` | 1 |
+| `device_ops/` | `device_ops`（自带 DLL） | `/device_ops` | 1（`ssh_exec`） |
 
 每个包把底层能力整理为：
 
@@ -20,8 +21,8 @@ Piksel 系统能力库（`sys`）的 MCP 插件包集合。当前仓库只包含
 dytes install plugin manager_bashkit
 ```
 
-包安装到 `plugins/<name>/`。`manager_bashkit` 自带能力库（`Cargo.toml` + `src/`，
-依赖上游 `bashkit`），`mcp.json` 直接放包根并内联工具定义，
+包安装到 `plugins/<name>/`。`manager_bashkit`、`device_ops` 自带能力库（`Cargo.toml` + `src/`，
+分别依赖上游 `bashkit` 与 `russh`），`mcp.json` 直接放包根并内联工具定义，
 `platform-exports` 包含 `target/release/` 下的动态库，安装时复制到
 `<应用根>/libary/`；因此它的 `transport` 没有 `library` / `library_uuid`，
 也没有 `dependencies-sys`，且 `use_ai: false`、不打包 skills。

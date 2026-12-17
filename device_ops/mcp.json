@@ -1,0 +1,79 @@
+{
+  "server": {
+    "name": "device_ops",
+    "endpoint": "/device_ops"
+  },
+  "tools": [
+    {
+      "name": "ssh_exec",
+      "title": "通过 SSH 在设备上执行命令",
+      "description": "按设备编号读取已保存的 IP/端口/账号/密码，通过 SSH 在目标设备上真实执行命令，返回退出码、stdout 与 stderr。",
+      "ffi_symbol": "ssh_exec",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "device_uuid": {
+            "type": "string",
+            "description": "设备编号（device_lib 中的 uuid）"
+          },
+          "commands": {
+            "type": "string",
+            "description": "要在远程设备上执行的命令（由设备端 shell 解析；Windows 为 cmd/PowerShell，Linux 为 sh）"
+          },
+          "timeout_ms": {
+            "type": "integer",
+            "description": "本次连接与执行的总超时（毫秒），默认 30000，范围 1000~120000"
+          }
+        },
+        "required": [
+          "device_uuid",
+          "commands"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "业务状态码，200 表示成功"
+          },
+          "data": {
+            "description": "成功时为执行结果对象（exit_code / stdout / stderr / 截断标记 / host / port），失败时为 null",
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "msg": {
+            "type": "string",
+            "description": "success 或错误描述"
+          }
+        },
+        "required": [
+          "code",
+          "msg"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "transport": {
+        "endpoint": "/device_ops",
+        "ffiSymbol": "ssh_exec",
+        "symbol": "post_ssh_exec"
+      }
+    }
+  ],
+  "category": "system",
+  "tags": [
+    "system",
+    "ssh",
+    "remote",
+    "exec"
+  ]
+}

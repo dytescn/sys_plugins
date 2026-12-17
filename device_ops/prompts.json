@@ -1,0 +1,20 @@
+{
+  "prompts": [
+    {
+      "id": "device-ops-ssh-exec",
+      "name": "SSH 远程执行",
+      "content": "需要管理真实设备时调用 ssh_exec 传入 device_uuid 与命令；命令在目标设备真实执行，破坏性操作先确认。",
+      "category": "system",
+      "sort": 10,
+      "is_enabled": 1
+    },
+    {
+      "id": "device-ops-shell",
+      "name": "目标设备 Shell",
+      "content": "命令由目标设备默认 shell 解析；Windows 设备用 cmd/PowerShell 语法，Linux/Unix 设备用 sh 语法。",
+      "category": "system",
+      "sort": 20,
+      "is_enabled": 1
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+[
+  {
+    "plugin_uuid": "80a3a64f-b9fe-4c6b-879c-3398e691a131",
+    "plugin_name": "device_ops",
+    "desc": "通过 SSH 在真实设备上执行命令并返回退出码、stdout 与 stderr",
+    "ffi_symbol": "post_ssh_exec"
+  }
+]

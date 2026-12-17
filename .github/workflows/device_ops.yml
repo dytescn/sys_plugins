@@ -1,0 +1,78 @@
+name: Release device_ops
+
+on:
+  push:
+    tags:
+      - "device_ops-v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: Publish (${{ matrix.platform }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      # 串行发布：三个平台都会更新同一份 packages.json，并发会互相覆盖。
+      max-parallel: 1
+      matrix:
+        include:
+          - os: windows-latest
+            platform: windows
+            built: device_ops.dll
+            lib: device_ops.dll
+          - os: ubuntu-latest
+            platform: linux
+            built: libdevice_ops.so
+            lib: device_ops.so
+          - os: macos-latest
+            platform: macos
+            built: libdevice_ops.dylib
+            lib: device_ops.dylib
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify versions
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(node -p "require('./device_ops/dytes.json').version")
+          cargo_version=$(sed -n '/^\[package\]/,/^\[/{s/^version = "\(.*\)"/\1/p;}' device_ops/Cargo.toml | head -1)
+          if [ "${cargo_version}" != "${version}" ]; then
+            echo "device_ops/Cargo.toml 版本 ${cargo_version} 与 dytes.json 版本 ${version} 不一致" >&2
+            exit 1
+          fi
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            tag_version="${GITHUB_REF_NAME##*-v}"
+            if [ "${tag_version}" != "${version}" ]; then
+              echo "tag ${GITHUB_REF_NAME} 与 dytes.json 版本 ${version} 不一致" >&2
+              exit 1
+            fi
+          fi
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build and test
+        working-directory: device_ops
+        shell: bash
+        run: |
+          cargo test
+          cargo build --release
+          if [ "${{ matrix.built }}" != "${{ matrix.lib }}" ]; then
+            cp "target/release/${{ matrix.built }}" "target/release/${{ matrix.lib }}"
+          fi
+          test -f "target/release/${{ matrix.lib }}"
+
+      - name: Install dytes
+        shell: bash
+        run: cargo install --git https://github.com/dytescn/dytes --tag v0.2.4 --locked
+
+      - name: Publish
+        shell: bash
+        env:
+          DYTES_S3_ACCESS_KEY: ${{ secrets.UPYUN_API_KEY }}
+          DYTES_S3_SECRET_KEY: ${{ secrets.UPYUN_API_SECRET }}
+        run: dytes publish --dir device_ops

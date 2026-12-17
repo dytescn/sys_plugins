@@ -1,0 +1,54 @@
+{
+  "name": "device_ops",
+  "uuid": "80a3a64f-b9fe-4c6b-879c-3398e691a131",
+  "version": "0.1.0",
+  "description": "device_ops 插件：通过 SSH 在真实设备上执行命令的 MCP 工具。",
+  "keywords": [
+    "device",
+    "ssh",
+    "remote",
+    "exec",
+    "mcp"
+  ],
+  "author": "funxdata",
+  "type": "design_plugins",
+  "plugins_type": "sys_plugins",
+  "targets": [
+    "common"
+  ],
+  "use_ai": false,
+  "license": "MIT",
+  "mcp": "mcp.json",
+  "category": "system",
+  "tags": [
+    "system",
+    "ssh",
+    "remote",
+    "exec"
+  ],
+  "exports": {
+    "./mcp.json": "mcp.json",
+    "./prompts.json": "prompts.json",
+    "./taskflow.json": "taskflow.json"
+  },
+  "platform-exports": {
+    "windows": {
+      "./target/release/device_ops.dll": "device_ops.dll",
+      "./mcp.json": "mcp.json",
+      "./prompts.json": "prompts.json",
+      "./taskflow.json": "taskflow.json"
+    },
+    "linux": {
+      "./target/release/libdevice_ops.so": "device_ops.so",
+      "./mcp.json": "mcp.json",
+      "./prompts.json": "prompts.json",
+      "./taskflow.json": "taskflow.json"
+    },
+    "macos": {
+      "./target/release/libdevice_ops.dylib": "device_ops.dylib",
+      "./mcp.json": "mcp.json",
+      "./prompts.json": "prompts.json",
+      "./taskflow.json": "taskflow.json"
+    }
+  }
+}

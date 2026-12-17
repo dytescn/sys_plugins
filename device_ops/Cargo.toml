@@ -1,0 +1,24 @@
+[package]
+name = "device_ops"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+authors = ["dytescn"]
+description = "device_ops 插件：通过 SSH 在真实设备上执行命令的 MCP 工具"
+license = "MIT"
+repository = "https://github.com/dytescn/design_plugins"
+publish = false
+
+[lib]
+name = "device_ops"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+libloading = "0.8"
+russh = { version = "0.66", default-features = false, features = ["ring", "key-rsa", "key-ecdsa", "cipher-aes-ctr", "cipher-aes-gcm", "kex-ecdh", "key-encryption", "hash-sha1"] }
+tokio = { version = "1", features = ["rt", "rt-multi-thread", "time", "net", "io-util", "macros"] }
+
+[dev-dependencies]
+serde_json = "1"
