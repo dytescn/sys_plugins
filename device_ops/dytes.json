@@ -1,7 +1,7 @@
 {
   "name": "device_ops",
   "uuid": "80a3a64f-b9fe-4c6b-879c-3398e691a131",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "device_ops 插件：通过 SSH 在真实设备上执行命令的 MCP 工具。",
   "keywords": [
     "device",

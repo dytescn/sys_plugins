@@ -45,7 +45,9 @@ dytes check .          # 或 dytes check manager_bashkit
 指向 `target/release/` 下的动态库，未构建会导致发布缺文件。
 
 本地 `dytes` **必须**使用 ≥ 0.2.4：更早版本不支持 `mcp.json` 的内联工具对象，
-会把对象误判为文件名并让 `check` 失败。
+会把对象误判为文件名并让 `check` 失败。发布建议使用 ≥ 0.3.11：
+发布时会把 `exports` / `platform-exports` 升级为带 `sha256` 的对象，
+否则 0.3.x 安装器会报“清单条目缺少 sha256，无法定位分片”。
 
 ## 5. CI 发布（`manager_bashkit.yml`）
 
@@ -58,7 +60,7 @@ dytes check .          # 或 dytes check manager_bashkit
 
 1. 校验 tag 版本、`dytes.json` 版本与 `Cargo.toml` 版本三者一致；
 2. 安装 Rust 工具链，在包目录执行 `cargo test` 与 `cargo build --release`；
-3. 源码构建 dytes 0.2.4（该版本没有根 `action.yml`，不能再用 `uses: dytescn/dytes@...`）；
+3. 使用 `dytescn/dytes@v0.3.11` Action（或源码构建同版本 dytes），发布时把导出清单升级为带 `sha256` 的对象；
 4. 调用 `dytes publish` 发布，**禁止**使用 `--skip-check`。
 
 **三平台**：workflow 用 matrix 覆盖 Windows / Linux / macOS，分别产出
